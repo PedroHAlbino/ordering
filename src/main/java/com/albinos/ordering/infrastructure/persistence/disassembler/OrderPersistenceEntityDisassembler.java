@@ -1,6 +1,7 @@
 package com.albinos.ordering.infrastructure.persistence.disassembler;
 
 import com.albinos.ordering.domain.model.entity.Order;
+import com.albinos.ordering.domain.model.entity.OrderItem;
 import com.albinos.ordering.domain.model.entity.OrderStatus;
 import com.albinos.ordering.domain.model.entity.PaymentMethod;
 import com.albinos.ordering.domain.model.valueobject.Address;
@@ -10,20 +11,26 @@ import com.albinos.ordering.domain.model.valueobject.Email;
 import com.albinos.ordering.domain.model.valueobject.FullName;
 import com.albinos.ordering.domain.model.valueobject.Money;
 import com.albinos.ordering.domain.model.valueobject.Phone;
+import com.albinos.ordering.domain.model.valueobject.ProductName;
 import com.albinos.ordering.domain.model.valueobject.Quantity;
 import com.albinos.ordering.domain.model.valueobject.Recipient;
 import com.albinos.ordering.domain.model.valueobject.Shipping;
 import com.albinos.ordering.domain.model.valueobject.ZipCode;
 import com.albinos.ordering.domain.model.valueobject.id.CustomerId;
 import com.albinos.ordering.domain.model.valueobject.id.OrderId;
+import com.albinos.ordering.domain.model.valueobject.id.OrderItemId;
+import com.albinos.ordering.domain.model.valueobject.id.ProductId;
 import com.albinos.ordering.infrastructure.persistence.embeddable.AddressEmbeddable;
 import com.albinos.ordering.infrastructure.persistence.embeddable.BillingEmbeddable;
 import com.albinos.ordering.infrastructure.persistence.embeddable.RecipientEmbeddable;
 import com.albinos.ordering.infrastructure.persistence.embeddable.ShippingEmbeddable;
+import com.albinos.ordering.infrastructure.persistence.entity.OrderItemPersistenceEntity;
 import com.albinos.ordering.infrastructure.persistence.entity.OrderPersistenceEntity;
 import org.springframework.stereotype.Component;
 
 import java.util.HashSet;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Component
 public class OrderPersistenceEntityDisassembler {
@@ -41,10 +48,31 @@ public class OrderPersistenceEntityDisassembler {
                 .paidAt(persistenceEntity.getPaidAt())
                 .canceledAt(persistenceEntity.getCanceledAt())
                 .readyAt(persistenceEntity.getReadyAt())
-                .items(new HashSet<>())
+                .items(toOrderItems(persistenceEntity.getItems()))
                 .version(persistenceEntity.getVersion())
                 .billing(toBilling(persistenceEntity.getBilling()))
                 .shippin(toShipping(persistenceEntity.getShipping()))
+                .build();
+    }
+
+    private Set<OrderItem> toOrderItems(Set<OrderItemPersistenceEntity> itemsPersistence) {
+        if (itemsPersistence == null || itemsPersistence.isEmpty()) {
+            return new HashSet<>();
+        }
+        return itemsPersistence.stream()
+                .map(this::toOrderItem)
+                .collect(Collectors.toCollection(HashSet::new));
+    }
+
+    private OrderItem toOrderItem(OrderItemPersistenceEntity itemPersistence) {
+        return OrderItem.existing()
+                .id(new OrderItemId(itemPersistence.getId()))
+                .orderId(new OrderId(itemPersistence.getOrderId()))
+                .productId(new ProductId(itemPersistence.getProductId()))
+                .productName(new ProductName(itemPersistence.getProductName()))
+                .price(new Money(itemPersistence.getPrice()))
+                .quantity(new Quantity(itemPersistence.getQuantity()))
+                .totalAmount(new Money(itemPersistence.getTotalAmount()))
                 .build();
     }
 
