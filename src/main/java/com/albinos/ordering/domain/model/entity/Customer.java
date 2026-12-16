@@ -22,6 +22,7 @@ public class Customer implements AggregateRoot<CustomerId> {
     private OffsetDateTime archivedAt;
     private LoyaltyPoints loyaltyPoints;
     private Address address;
+    private Long version;
 
     @Builder(builderClassName = "BrandNewCustomerBuild", builderMethodName = "brandNew")
     private static Customer newBrandNewCustomer(CustomerId id, Email email, BirthDate birthDate,
@@ -39,7 +40,8 @@ public class Customer implements AggregateRoot<CustomerId> {
                 OffsetDateTime.now(),
                 null,
                 LoyaltyPoints.ZERO,
-                address
+                address,
+                null
         );
 
     }
@@ -47,7 +49,7 @@ public class Customer implements AggregateRoot<CustomerId> {
     private static Customer newExistingCustomer(CustomerId id, FullName fullName, BirthDate birthDate, Email email,
                                     Phone phone, Document document, Boolean promotionNotificationsAllowed,
                                     Boolean archived, OffsetDateTime registeredAt, OffsetDateTime archivedAt,
-                                    LoyaltyPoints loyaltyPoints, Address address){
+                                    LoyaltyPoints loyaltyPoints, Address address, Long version){
 
         return new Customer(
                 id,
@@ -61,7 +63,8 @@ public class Customer implements AggregateRoot<CustomerId> {
                 registeredAt,
                 archivedAt,
                 loyaltyPoints,
-                address
+                address,
+                version
         );
 
     }
@@ -69,7 +72,7 @@ public class Customer implements AggregateRoot<CustomerId> {
     private Customer(CustomerId id, FullName fullName, BirthDate birthDate, Email email,
                     Phone phone, Document document, Boolean promotionNotificationsAllowed,
                     Boolean archived, OffsetDateTime registeredAt, OffsetDateTime archivedAt,
-                    LoyaltyPoints loyaltyPoints, Address address) {
+                    LoyaltyPoints loyaltyPoints, Address address, Long version) {
         this.setId(id);
         this.setFullName(fullName);
         this.setBirthDate(birthDate);
@@ -82,6 +85,7 @@ public class Customer implements AggregateRoot<CustomerId> {
         this.setArchivedAt(archivedAt);
         this.setLoyaltyPoints(loyaltyPoints);
         this.setAddress(address);
+        this.setVersion(version);
     }
 
     public void addLoayltyPoints(Integer loyaltyPointsAdded){
@@ -159,6 +163,10 @@ public class Customer implements AggregateRoot<CustomerId> {
 
     public Address address() {
         return address;
+    }
+
+    public Long version() {
+        return version;
     }
 
     public void enablePromotionNotifications(){
@@ -247,6 +255,10 @@ public class Customer implements AggregateRoot<CustomerId> {
     private void setAddress(Address address) {
         Objects.requireNonNull(address);
         this.address = address;
+    }
+
+    private void setVersion(Long version) {
+        this.version = version;
     }
 
     @Override
