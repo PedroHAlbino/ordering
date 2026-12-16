@@ -17,6 +17,7 @@ public class CustomerTestDataBuilder {
 
     public static Customer.BrandNewCustomerBuild brandNewCustomer() {
         return Customer.brandNew()
+                .id(new CustomerId())
                 .fullName(new FullName("John","Doe"))
                 .birthDate(new BirthDate(LocalDate.of(1991, 7,5)))
                 .email(new Email("johndoe@email.com"))

@@ -2,17 +2,21 @@ package com.albinos.ordering.domain.model.repository;
 
 import com.albinos.ordering.domain.model.entity.Customer;
 import com.albinos.ordering.domain.model.entity.CustomerTestDataBuilder;
+import com.albinos.ordering.domain.model.valueobject.Email;
 import com.albinos.ordering.domain.model.valueobject.FullName;
 import com.albinos.ordering.domain.model.valueobject.id.CustomerId;
 import com.albinos.ordering.infrastructure.persistence.assembler.CustomerPersistenceEntityAssembler;
 import com.albinos.ordering.infrastructure.persistence.config.SpringDataAutidingConfig;
 import com.albinos.ordering.infrastructure.persistence.disassembler.CustomerPersistenceEntityDisassembler;
 import com.albinos.ordering.infrastructure.persistence.provider.CustomersPersistenceProvider;
+import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
+
+import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
@@ -109,4 +113,26 @@ class CustomersIT {
         assertThat(customers.exists(new CustomerId())).isFalse();
         assertThat(customers.count()).isEqualTo(1L);
     }
+
+    @Test
+    public void shouldFindByEmail() {
+        Customer customer = CustomerTestDataBuilder.brandNewCustomer().build();
+        customers.add(customer);
+
+        Optional<Customer> customerOptional = customers.ofEmail(customer.email());
+
+        Assertions.assertThat(customerOptional).isPresent();
+    }
+
+    @Test
+    public void shouldReturnIfEmailIsInUse() {
+        Customer customer = CustomerTestDataBuilder.brandNewCustomer().build();
+        customers.add(customer);
+
+        Assertions.assertThat(customers.isEmailUnique(customer.email(), customer.id())).isTrue();
+        Assertions.assertThat(customers.isEmailUnique(customer.email(), new CustomerId())).isFalse();
+        Assertions.assertThat(customers.isEmailUnique(new Email("alex@gmail.com"), new CustomerId())).isTrue();
+    }
+
+
 }

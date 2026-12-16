@@ -2,6 +2,7 @@ package com.albinos.ordering.infrastructure.persistence.provider;
 
 import com.albinos.ordering.domain.model.entity.Customer;
 import com.albinos.ordering.domain.model.repository.Customers;
+import com.albinos.ordering.domain.model.valueobject.Email;
 import com.albinos.ordering.domain.model.valueobject.id.CustomerId;
 import com.albinos.ordering.infrastructure.persistence.assembler.CustomerPersistenceEntityAssembler;
 import com.albinos.ordering.infrastructure.persistence.disassembler.CustomerPersistenceEntityDisassembler;
@@ -72,5 +73,16 @@ public class CustomersPersistenceProvider implements Customers {
         version.setAccessible(true);
         ReflectionUtils.setField(version, aggregateRoot, persistenceEntity.getVersion());
         version.setAccessible(false);
+    }
+
+    @Override
+    public Optional<Customer> ofEmail(Email email) {
+        return persistenceRepository.findByEmail(email.value()).
+                map(disassembler::toDomainEntity);
+    }
+
+    @Override
+    public boolean isEmailUnique(Email email, CustomerId exceptCustomerId) {
+        return !persistenceRepository.existsByEmailAndIdNot(email.value(), exceptCustomerId.value());
     }
 }
