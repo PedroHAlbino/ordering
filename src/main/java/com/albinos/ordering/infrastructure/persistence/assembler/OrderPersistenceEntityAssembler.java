@@ -10,8 +10,10 @@ import com.albinos.ordering.infrastructure.persistence.embeddable.AddressEmbedda
 import com.albinos.ordering.infrastructure.persistence.embeddable.BillingEmbeddable;
 import com.albinos.ordering.infrastructure.persistence.embeddable.RecipientEmbeddable;
 import com.albinos.ordering.infrastructure.persistence.embeddable.ShippingEmbeddable;
+import com.albinos.ordering.infrastructure.persistence.entity.CustomerPersistenceEntity;
 import com.albinos.ordering.infrastructure.persistence.entity.OrderItemPersistenceEntity;
 import com.albinos.ordering.infrastructure.persistence.entity.OrderPersistenceEntity;
+import com.albinos.ordering.infrastructure.persistence.repository.CustomerPersistenceEntityRepository;
 import org.springframework.stereotype.Component;
 
 import java.util.HashSet;
@@ -22,13 +24,18 @@ import java.util.stream.Collectors;
 @Component
 public class OrderPersistenceEntityAssembler {
 
+    private final CustomerPersistenceEntityRepository customerPersistenceEntityRepository;
+
+    public OrderPersistenceEntityAssembler(CustomerPersistenceEntityRepository customerPersistenceEntityRepository) {
+        this.customerPersistenceEntityRepository = customerPersistenceEntityRepository;
+    }
+
     public OrderPersistenceEntity fromDomain(Order order){
         return merge(new OrderPersistenceEntity(), order);
     }
 
     public OrderPersistenceEntity merge(OrderPersistenceEntity orderPersistenceEntity, Order order){
         orderPersistenceEntity.setId(order.id().valeu().toLong());
-        orderPersistenceEntity.setCustomerId(order.customerId().value());
         orderPersistenceEntity.setTotalAmount(order.totalAmount().value());
         orderPersistenceEntity.setTotalItems(order.totalItems().value());
         orderPersistenceEntity.setStatus(order.status().name());
@@ -42,6 +49,10 @@ public class OrderPersistenceEntityAssembler {
         orderPersistenceEntity.setShipping(toShippingEmbeddable(order.shippin()));
         Set<OrderItemPersistenceEntity> mergedItems = mergeItems(order, orderPersistenceEntity);
         orderPersistenceEntity.replaceItems(mergedItems);
+
+        var customerPersistenceEntity = customerPersistenceEntityRepository
+                .getReferenceById(order.customerId().value());
+        orderPersistenceEntity.setCustomer(customerPersistenceEntity);
         return orderPersistenceEntity;
     }
 

@@ -5,8 +5,13 @@ import com.albinos.ordering.domain.model.valueobject.id.CustomerId;
 
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
+import java.util.UUID;
 
 public class CustomerTestDataBuilder {
+
+    public static final CustomerId DEFAULT_CUSTOMER_ID =
+            new CustomerId(UUID.fromString("6e148bd5-47f6-4022-b9da-07cfaa294f7a"));
+
     private CustomerTestDataBuilder() {
     }
 
@@ -56,7 +61,7 @@ public class CustomerTestDataBuilder {
 
     public static Customer.ExistingCustomerBuild existingAnonymizedCustomer() {
         return Customer.existing()
-                .id(new CustomerId())
+                .id(DEFAULT_CUSTOMER_ID)
                 .fullName(new FullName("Anonymous", "Anonymous"))
                 .birthDate(null)
                 .email(new Email("anonymous@anonymous.com"))

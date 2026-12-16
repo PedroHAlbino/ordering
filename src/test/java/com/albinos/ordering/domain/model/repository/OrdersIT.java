@@ -4,9 +4,15 @@ import com.albinos.ordering.domain.model.entity.Order;
 import com.albinos.ordering.domain.model.entity.OrderStatus;
 import com.albinos.ordering.domain.model.entity.OrderTestDataBuilder;
 import com.albinos.ordering.domain.model.valueobject.id.OrderId;
+import com.albinos.ordering.domain.model.entity.CustomerTestDataBuilder;
+import com.albinos.ordering.domain.model.repository.Customers;
+import com.albinos.ordering.infrastructure.persistence.assembler.CustomerPersistenceEntityAssembler;
 import com.albinos.ordering.infrastructure.persistence.assembler.OrderPersistenceEntityAssembler;
+import com.albinos.ordering.infrastructure.persistence.disassembler.CustomerPersistenceEntityDisassembler;
 import com.albinos.ordering.infrastructure.persistence.disassembler.OrderPersistenceEntityDisassembler;
+import com.albinos.ordering.infrastructure.persistence.provider.CustomersPersistenceProvider;
 import com.albinos.ordering.infrastructure.persistence.provider.OrdersPersistenceProvider;
+import org.junit.jupiter.api.BeforeEach;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,15 +28,29 @@ import static org.junit.jupiter.api.Assertions.*;
 @DataJpaTest
 @Import({OrdersPersistenceProvider.class,
         OrderPersistenceEntityAssembler.class,
-        OrderPersistenceEntityDisassembler.class
+        OrderPersistenceEntityDisassembler.class,
+        CustomersPersistenceProvider.class,
+        CustomerPersistenceEntityAssembler.class,
+        CustomerPersistenceEntityDisassembler.class
     })
 class OrdersIT {
 
     private Orders orders;
+    private Customers customers;
 
     @Autowired
-    public OrdersIT(Orders orders) {
+    public OrdersIT(Orders orders, Customers customers) {
         this.orders = orders;
+        this.customers = customers;
+    }
+
+    @BeforeEach
+    public void setup() {
+        if (!customers.exists(CustomerTestDataBuilder.DEFAULT_CUSTOMER_ID)) {
+            customers.add(CustomerTestDataBuilder.existingCustomer()
+                    .id(CustomerTestDataBuilder.DEFAULT_CUSTOMER_ID)
+                    .build());
+        }
     }
 
     @Test

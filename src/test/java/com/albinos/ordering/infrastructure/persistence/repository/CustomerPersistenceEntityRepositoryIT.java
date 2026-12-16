@@ -22,7 +22,7 @@ class CustomerPersistenceEntityRepositoryIT {
 
     @Test
     public void shouldPersist() {
-        CustomerPersistenceEntity entity = CustomerPersistenceEntityTestDataBuilder.existingCustomer().build();
+        CustomerPersistenceEntity entity = CustomerPersistenceEntityTestDataBuilder.aCustomer().build();
 
         repository.saveAndFlush(entity);
 
@@ -41,7 +41,7 @@ class CustomerPersistenceEntityRepositoryIT {
 
     @Test
     public void shouldSetAuditingValues() {
-        CustomerPersistenceEntity entity = CustomerPersistenceEntityTestDataBuilder.existingCustomer().build();
+        CustomerPersistenceEntity entity = CustomerPersistenceEntityTestDataBuilder.aCustomer().build();
         entity = repository.saveAndFlush(entity);
 
         Assertions.assertThat(entity.getCreatedByUserId()).isNotNull();

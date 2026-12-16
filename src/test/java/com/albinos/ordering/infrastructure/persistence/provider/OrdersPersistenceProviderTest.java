@@ -3,11 +3,16 @@ package com.albinos.ordering.infrastructure.persistence.provider;
 import com.albinos.ordering.domain.model.entity.Order;
 import com.albinos.ordering.domain.model.entity.OrderStatus;
 import com.albinos.ordering.domain.model.entity.OrderTestDataBuilder;
+import com.albinos.ordering.domain.model.entity.CustomerTestDataBuilder;
+import com.albinos.ordering.domain.model.repository.Customers;
+import com.albinos.ordering.infrastructure.persistence.assembler.CustomerPersistenceEntityAssembler;
 import com.albinos.ordering.infrastructure.persistence.assembler.OrderPersistenceEntityAssembler;
+import com.albinos.ordering.infrastructure.persistence.disassembler.CustomerPersistenceEntityDisassembler;
 import com.albinos.ordering.infrastructure.persistence.config.SpringDataAutidingConfig;
 import com.albinos.ordering.infrastructure.persistence.disassembler.OrderPersistenceEntityDisassembler;
 import com.albinos.ordering.infrastructure.persistence.repository.OrderPersistenceEntityRepository;
 import org.assertj.core.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
@@ -21,17 +26,33 @@ import static org.junit.jupiter.api.Assertions.*;
         OrdersPersistenceProvider.class,
         OrderPersistenceEntityAssembler.class,
         OrderPersistenceEntityDisassembler.class,
-        SpringDataAutidingConfig.class
+        SpringDataAutidingConfig.class,
+        CustomersPersistenceProvider.class,
+        CustomerPersistenceEntityAssembler.class,
+        CustomerPersistenceEntityDisassembler.class
 })
 class OrdersPersistenceProviderTest {
 
     private OrdersPersistenceProvider persistenceProvider;
     private OrderPersistenceEntityRepository entityRepository;
+    private Customers customers;
 
     @Autowired
-    public OrdersPersistenceProviderTest(OrdersPersistenceProvider persistenceProvider, OrderPersistenceEntityRepository entityRepository) {
+    public OrdersPersistenceProviderTest(OrdersPersistenceProvider persistenceProvider,
+                                         OrderPersistenceEntityRepository entityRepository,
+                                         Customers customers) {
         this.persistenceProvider = persistenceProvider;
         this.entityRepository = entityRepository;
+        this.customers = customers;
+    }
+
+    @BeforeEach
+    public void setup() {
+        if (!customers.exists(CustomerTestDataBuilder.DEFAULT_CUSTOMER_ID)) {
+            customers.add(CustomerTestDataBuilder.existingCustomer()
+                    .id(CustomerTestDataBuilder.DEFAULT_CUSTOMER_ID)
+                    .build());
+        }
     }
 
     @Test

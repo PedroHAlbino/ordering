@@ -38,7 +38,7 @@ public class OrderPersistenceEntityDisassembler {
     public Order toDomainEntity(OrderPersistenceEntity persistenceEntity){
         return Order.existing()
                 .id(new OrderId(persistenceEntity.getId()))
-                .customerId(new CustomerId(persistenceEntity.getCustomerId()))
+                .customerId(new CustomerId(persistenceEntity.getCustomer().getId()))
                 .totalAmount(new Money(persistenceEntity.getTotalAmount()))
                 .totalItems(new Quantity(persistenceEntity.getTotalItems()))
                 .status(OrderStatus.valueOf(persistenceEntity.getStatus()))

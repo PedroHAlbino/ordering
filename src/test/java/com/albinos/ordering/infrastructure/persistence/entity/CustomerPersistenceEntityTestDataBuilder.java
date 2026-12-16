@@ -6,14 +6,16 @@ import com.albinos.ordering.infrastructure.persistence.embeddable.AddressEmbedda
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 
+import static com.albinos.ordering.domain.model.entity.CustomerTestDataBuilder.DEFAULT_CUSTOMER_ID;
+
 public class CustomerPersistenceEntityTestDataBuilder {
 
     private CustomerPersistenceEntityTestDataBuilder() {
     }
 
-    public static CustomerPersistenceEntity.CustomerPersistenceEntityBuilder existingCustomer() {
+    public static CustomerPersistenceEntity.CustomerPersistenceEntityBuilder aCustomer() {
         return CustomerPersistenceEntity.builder()
-                .id(IdGenerator.generateTimeBasedUUID())
+                .id(DEFAULT_CUSTOMER_ID.value())
                 .firstName("John")
                 .lastName("Doe")
                 .birthDate(LocalDate.of(1991, 7, 5))
