@@ -2,6 +2,7 @@ package com.albinos.ordering.infrastructure.persistence.provider;
 
 import com.albinos.ordering.domain.model.entity.Order;
 import com.albinos.ordering.domain.model.repository.Orders;
+import com.albinos.ordering.domain.model.valueobject.Money;
 import com.albinos.ordering.domain.model.valueobject.id.CustomerId;
 import com.albinos.ordering.domain.model.valueobject.id.OrderId;
 import com.albinos.ordering.infrastructure.persistence.assembler.OrderPersistenceEntityAssembler;
@@ -11,8 +12,6 @@ import com.albinos.ordering.infrastructure.persistence.repository.OrderPersisten
 import jakarta.persistence.EntityManager;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
-import org.apache.el.util.ReflectionUtil;
-import org.aspectj.util.Reflection;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.ReflectionUtils;
@@ -93,14 +92,21 @@ public class OrdersPersistenceProvider implements Orders{
 
     @Override
     public List<Order> placedByCustomerInYear(CustomerId customerId, Year year) {
-        OffsetDateTime start = year.atDay(1).atStartOfDay().atOffset(ZoneOffset.UTC);
-        OffsetDateTime end = start.plusYears(1).minusNanos(1);
 
-        List<OrderPersistenceEntity> entities = persistenceRepository.findByCustomer_IdAndPlacedAtBetween(
+        List<OrderPersistenceEntity> entities = persistenceRepository.placedByCustomerInYear(
                 customerId.value(),
-                start,
-                end
+                year.getValue()
         );
         return entities.stream().map(disassembler::toDomainEntity).collect(Collectors.toList());
+    }
+
+    @Override
+    public long salesQuantityByCustomerInYear(CustomerId customerId, Year year) {
+        return this.persistenceRepository.salesQuantityByCustomerInYear(customerId.value(), year.getValue());
+    }
+
+    @Override
+    public Money totalSoldForCustomer(CustomerId customerId) {
+        return new Money(this.persistenceRepository.totalSoldForCustomer(customerId.value()));
     }
 }
