@@ -4,6 +4,7 @@ import com.albinos.ordering.domain.model.entity.Customer;
 import com.albinos.ordering.domain.model.entity.CustomerTestDataBuilder;
 import com.albinos.ordering.domain.model.valueobject.Email;
 import com.albinos.ordering.domain.model.valueobject.FullName;
+import com.albinos.ordering.domain.model.valueobject.LoyaltyPoints;
 import com.albinos.ordering.domain.model.valueobject.id.CustomerId;
 import com.albinos.ordering.infrastructure.persistence.assembler.CustomerPersistenceEntityAssembler;
 import com.albinos.ordering.infrastructure.persistence.config.SpringDataAutidingConfig;
@@ -69,7 +70,7 @@ class CustomersIT {
 
         customer = customers.ofId(customer.id()).orElseThrow();
         customer.changeName(new FullName("Mary", "Jane"));
-        customer.addLoayltyPoints(10);
+        customer.addLoyaltyPoints(new LoyaltyPoints(10));
         customers.add(customer);
 
         Customer saved = customers.ofId(customer.id()).orElseThrow();

@@ -88,9 +88,10 @@ public class Customer implements AggregateRoot<CustomerId> {
         this.setVersion(version);
     }
 
-    public void addLoayltyPoints(Integer loyaltyPointsAdded){
+    public void addLoyaltyPoints(LoyaltyPoints loyaltyPointsAdded){
         verifyIfChangeable();
-        if (loyaltyPointsAdded <= 0){
+        Objects.requireNonNull(loyaltyPointsAdded);
+        if (loyaltyPointsAdded.compareTo(LoyaltyPoints.ZERO) <= 0){
             throw new IllegalArgumentException();
         }
         this.setLoyaltyPoints(this.loyaltyPoints().add(loyaltyPointsAdded));

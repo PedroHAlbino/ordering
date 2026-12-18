@@ -125,7 +125,7 @@ class CustomerTest {
     void given_validPoints_whenAddLoyaltyPoints_shouldIncreasePoints(){
         Customer customer = newValidCustomer();
 
-        customer.addLoayltyPoints(10);
+        customer.addLoyaltyPoints(new LoyaltyPoints(10));
 
         Assertions.assertThat(customer.loyaltyPoints()).isEqualTo(new LoyaltyPoints(10));
     }
@@ -135,7 +135,7 @@ class CustomerTest {
         Customer customer = newValidCustomer();
 
         Assertions.assertThatExceptionOfType(IllegalArgumentException.class)
-                .isThrownBy(() -> customer.addLoayltyPoints(0));
+                .isThrownBy(() -> customer.addLoyaltyPoints(new LoyaltyPoints(0)));
     }
 
     @Test
@@ -143,7 +143,7 @@ class CustomerTest {
         Customer customer = newArchivedCustomer();
 
         Assertions.assertThatExceptionOfType(CustomerArchivedException.class)
-                .isThrownBy(() -> customer.addLoayltyPoints(10));
+                .isThrownBy(() -> customer.addLoyaltyPoints(new LoyaltyPoints(10)));
     }
 
     @Test
