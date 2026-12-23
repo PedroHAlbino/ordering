@@ -5,11 +5,12 @@ import com.albinos.ordering.domain.model.entity.Customer;
 import com.albinos.ordering.domain.model.entity.Order;
 import com.albinos.ordering.domain.model.exception.CantAddLoyaltyPointsOrderIsNotReady;
 import com.albinos.ordering.domain.model.exception.OrderNotBelongsToCustomerException;
+import com.albinos.ordering.domain.model.utility.DomainService;
 import com.albinos.ordering.domain.model.valueobject.LoyaltyPoints;
 import com.albinos.ordering.domain.model.valueobject.Money;
 
 import java.util.Objects;
-
+@DomainService
 public class CustomerLoyaltyPointService {
 
     private static final LoyaltyPoints basePoints = new LoyaltyPoints(5);

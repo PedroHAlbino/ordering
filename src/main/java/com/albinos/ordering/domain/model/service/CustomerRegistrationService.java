@@ -3,11 +3,13 @@ package com.albinos.ordering.domain.model.service;
 import com.albinos.ordering.domain.model.entity.Customer;
 import com.albinos.ordering.domain.model.exception.CustomerEmailIsInUseException;
 import com.albinos.ordering.domain.model.repository.Customers;
+import com.albinos.ordering.domain.model.utility.DomainService;
 import com.albinos.ordering.domain.model.valueobject.*;
 import com.albinos.ordering.domain.model.valueobject.id.CustomerId;
 import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
+@DomainService
 public class CustomerRegistrationService {
 
     private final Customers customers;

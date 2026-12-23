@@ -1,4 +1,4 @@
-package com.albinos.ordering.infrastructure.persistence.fake;
+package com.albinos.ordering.infrastructure.fake;
 
 import com.albinos.ordering.domain.model.service.ProductCatalogService;
 import com.albinos.ordering.domain.model.valueobject.Money;

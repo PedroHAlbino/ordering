@@ -44,4 +44,8 @@ public class ErrorMessages {
     public static final String ERROR_SHOPPING_CART_DOES_NOT_CONTAIN_ITEM = "ShoppingCart %s does not contain item %s";
     public static final String ERROR_SHOPPING_CART_ITEM_INCOMPATIBLE_PRODUCT
             = "ShoppingCartItem %s is not compatible with product %s";
+    public static final String ERROR_SHOPPING_CART_CANT_PROCEED_TO_CHECKOUT
+            = "ShoppingCart %s cannot proceed to checkout";
+    public static final String ERROR_CUSTOMER_NOT_FOUND = "Customer %s not found";
+    public static final String ERROR_CUSTOMER_ALREADY_HAVE_SHOPPING_CART = "Customer %s already has a shopping cart";
 }
