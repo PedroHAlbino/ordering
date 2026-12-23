@@ -25,7 +25,7 @@ public class Customer implements AggregateRoot<CustomerId> {
     private Long version;
 
     @Builder(builderClassName = "BrandNewCustomerBuild", builderMethodName = "brandNew")
-    private static Customer newBrandNewCustomer(CustomerId id, Email email, BirthDate birthDate,
+    public static Customer newBrandNewCustomer(CustomerId id, Email email, BirthDate birthDate,
                                     FullName fullName, Document document,
                                     Phone phone, Boolean promotionNotificationsAllowed,
                                     Address address){
@@ -46,7 +46,7 @@ public class Customer implements AggregateRoot<CustomerId> {
 
     }
     @Builder(builderClassName = "ExistingCustomerBuild", builderMethodName = "existing")
-    private static Customer newExistingCustomer(CustomerId id, FullName fullName, BirthDate birthDate, Email email,
+    public static Customer newExistingCustomer(CustomerId id, FullName fullName, BirthDate birthDate, Email email,
                                     Phone phone, Document document, Boolean promotionNotificationsAllowed,
                                     Boolean archived, OffsetDateTime registeredAt, OffsetDateTime archivedAt,
                                     LoyaltyPoints loyaltyPoints, Address address, Long version){

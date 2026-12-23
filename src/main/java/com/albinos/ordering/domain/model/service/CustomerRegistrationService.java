@@ -10,7 +10,7 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class CustomerRegistrationService {
 
-    private Customers customers;
+    private final Customers customers;
 
     public Customer register(
         FullName fullName, BirthDate birthDate, Email email,
@@ -18,6 +18,7 @@ public class CustomerRegistrationService {
         Address address
     ){
         Customer customer = Customer.brandNew()
+                .id(new CustomerId())
                 .fullName(fullName)
                 .birthDate(birthDate)
                 .email(email)
