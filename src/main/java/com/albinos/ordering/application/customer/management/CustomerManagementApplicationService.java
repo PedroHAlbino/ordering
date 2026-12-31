@@ -1,9 +1,7 @@
-package com.albinos.ordering.application.service;
+package com.albinos.ordering.application.customer.management;
 
 
-import com.albinos.ordering.application.model.AddressData;
-import com.albinos.ordering.application.model.CustomerInput;
-import com.albinos.ordering.application.model.CustomerOutput;
+import com.albinos.ordering.application.commons.AddressData;
 import com.albinos.ordering.domain.model.commons.*;
 import com.albinos.ordering.domain.model.customer.*;
 import lombok.RequiredArgsConstructor;

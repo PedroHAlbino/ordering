@@ -1,5 +1,6 @@
-package com.albinos.ordering.application.model;
+package com.albinos.ordering.application.customer.management;
 
+import com.albinos.ordering.application.commons.AddressData;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

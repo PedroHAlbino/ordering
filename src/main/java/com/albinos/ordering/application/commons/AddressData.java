@@ -1,4 +1,4 @@
-package com.albinos.ordering.application.model;
+package com.albinos.ordering.application.commons;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

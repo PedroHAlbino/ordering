@@ -1,8 +1,9 @@
-package com.albinos.ordering.application.service;
+package com.albinos.ordering.application.service.customer.management;
 
-import com.albinos.ordering.application.model.AddressData;
-import com.albinos.ordering.application.model.CustomerInput;
-import com.albinos.ordering.application.model.CustomerOutput;
+import com.albinos.ordering.application.customer.management.CustomerManagementApplicationService;
+import com.albinos.ordering.application.commons.AddressData;
+import com.albinos.ordering.application.customer.management.CustomerInput;
+import com.albinos.ordering.application.customer.management.CustomerOutput;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
