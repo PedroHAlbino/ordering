@@ -1,13 +1,16 @@
 package com.albinos.ordering.domain.model.repository;
 
-import com.albinos.ordering.domain.model.entity.Order;
-import com.albinos.ordering.domain.model.entity.OrderStatus;
+import com.albinos.ordering.domain.model.order.OrderId;
+
+import com.albinos.ordering.domain.model.customer.Customers;
+import com.albinos.ordering.domain.model.order.Order;
+import com.albinos.ordering.domain.model.order.OrderStatus;
 import com.albinos.ordering.domain.model.entity.OrderTestDataBuilder;
-import com.albinos.ordering.domain.model.valueobject.Money;
-import com.albinos.ordering.domain.model.valueobject.id.CustomerId;
-import com.albinos.ordering.domain.model.valueobject.id.OrderId;
+import com.albinos.ordering.domain.model.order.OrderStatusCannotBeChangedException;
+import com.albinos.ordering.domain.model.order.Orders;
+import com.albinos.ordering.domain.model.commons.Money;
+import com.albinos.ordering.domain.model.customer.CustomerId;
 import com.albinos.ordering.domain.model.entity.CustomerTestDataBuilder;
-import com.albinos.ordering.domain.model.repository.Customers;
 import com.albinos.ordering.infrastructure.persistence.assembler.CustomerPersistenceEntityAssembler;
 import com.albinos.ordering.infrastructure.persistence.assembler.OrderPersistenceEntityAssembler;
 import com.albinos.ordering.infrastructure.persistence.disassembler.CustomerPersistenceEntityDisassembler;
@@ -27,7 +30,6 @@ import java.util.List;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.*;
 
 @DataJpaTest
 @Import({OrdersPersistenceProvider.class,

@@ -1,7 +1,7 @@
 package com.albinos.ordering.infrastructure.client.rapidex;
 
-import com.albinos.ordering.domain.model.service.ShippingCostService;
-import com.albinos.ordering.domain.model.valueobject.Money;
+import com.albinos.ordering.domain.model.order.shipping.ShippingCostService;
+import com.albinos.ordering.domain.model.commons.Money;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;

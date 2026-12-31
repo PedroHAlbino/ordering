@@ -1,7 +1,7 @@
 package com.albinos.ordering.infrastructure.persistence.assembler;
 
-import com.albinos.ordering.domain.model.entity.Customer;
-import com.albinos.ordering.domain.model.valueobject.Address;
+import com.albinos.ordering.domain.model.customer.Customer;
+import com.albinos.ordering.domain.model.commons.Address;
 import com.albinos.ordering.infrastructure.persistence.embeddable.AddressEmbeddable;
 import com.albinos.ordering.infrastructure.persistence.entity.CustomerPersistenceEntity;
 import org.springframework.stereotype.Component;

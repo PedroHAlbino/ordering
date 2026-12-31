@@ -1,9 +1,9 @@
 package com.albinos.ordering.infrastructure.persistence.provider;
 
-import com.albinos.ordering.domain.model.entity.Customer;
-import com.albinos.ordering.domain.model.repository.Customers;
-import com.albinos.ordering.domain.model.valueobject.Email;
-import com.albinos.ordering.domain.model.valueobject.id.CustomerId;
+import com.albinos.ordering.domain.model.customer.Customer;
+import com.albinos.ordering.domain.model.customer.Customers;
+import com.albinos.ordering.domain.model.commons.Email;
+import com.albinos.ordering.domain.model.customer.CustomerId;
 import com.albinos.ordering.infrastructure.persistence.assembler.CustomerPersistenceEntityAssembler;
 import com.albinos.ordering.infrastructure.persistence.disassembler.CustomerPersistenceEntityDisassembler;
 import com.albinos.ordering.infrastructure.persistence.entity.CustomerPersistenceEntity;

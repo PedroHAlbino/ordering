@@ -1,5 +1,6 @@
 package com.albinos.ordering.domain.model.valueobject;
 
+import com.albinos.ordering.domain.model.customer.BirthDate;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Test;
 

@@ -1,8 +1,6 @@
 package com.albinos.ordering.domain.model.entity;
 
-import com.albinos.ordering.domain.model.exception.OrderCannotBeEditedException;
-import com.albinos.ordering.domain.model.exception.OrderDoesNotContainOrderItemException;
-import com.albinos.ordering.domain.model.valueobject.id.OrderItemId;
+import com.albinos.ordering.domain.model.order.*;
 
 import org.assertj.core.api.Assertions;
 import org.assertj.core.api.ThrowableAssert;

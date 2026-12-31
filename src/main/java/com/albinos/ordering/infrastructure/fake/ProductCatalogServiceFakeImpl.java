@@ -1,10 +1,10 @@
 package com.albinos.ordering.infrastructure.fake;
 
-import com.albinos.ordering.domain.model.service.ProductCatalogService;
-import com.albinos.ordering.domain.model.valueobject.Money;
-import com.albinos.ordering.domain.model.valueobject.Product;
-import com.albinos.ordering.domain.model.valueobject.ProductName;
-import com.albinos.ordering.domain.model.valueobject.id.ProductId;
+import com.albinos.ordering.domain.model.product.ProductCatalogService;
+import com.albinos.ordering.domain.model.commons.Money;
+import com.albinos.ordering.domain.model.product.Product;
+import com.albinos.ordering.domain.model.product.ProductName;
+import com.albinos.ordering.domain.model.product.ProductId;
 
 import java.util.Optional;
 

@@ -1,14 +1,17 @@
 package com.albinos.ordering.domain.model.entity;
 
-import com.albinos.ordering.domain.model.exception.ProductOutOfStockException;
-import com.albinos.ordering.domain.model.exception.ShoppingCartDoesNotContainItemException;
-import com.albinos.ordering.domain.model.exception.ShoppingCartItemIncompatibleProductException;
-import com.albinos.ordering.domain.model.valueobject.Money;
-import com.albinos.ordering.domain.model.valueobject.Product;
-import com.albinos.ordering.domain.model.valueobject.ProductName;
-import com.albinos.ordering.domain.model.valueobject.Quantity;
-import com.albinos.ordering.domain.model.valueobject.id.CustomerId;
-import com.albinos.ordering.domain.model.valueobject.id.ShoppingCartItemId;
+import com.albinos.ordering.domain.model.shoppingcart.ShoppingCart;
+import com.albinos.ordering.domain.model.shoppingcart.ShoppingCartItem;
+
+import com.albinos.ordering.domain.model.product.ProductOutOfStockException;
+import com.albinos.ordering.domain.model.shoppingcart.ShoppingCartDoesNotContainItemException;
+import com.albinos.ordering.domain.model.shoppingcart.ShoppingCartItemIncompatibleProductException;
+import com.albinos.ordering.domain.model.commons.Money;
+import com.albinos.ordering.domain.model.product.Product;
+import com.albinos.ordering.domain.model.product.ProductName;
+import com.albinos.ordering.domain.model.commons.Quantity;
+import com.albinos.ordering.domain.model.customer.CustomerId;
+import com.albinos.ordering.domain.model.shoppingcart.ShoppingCartItemId;
 
 import org.assertj.core.api.Assertions;
 import org.assertj.core.api.ThrowableAssert;

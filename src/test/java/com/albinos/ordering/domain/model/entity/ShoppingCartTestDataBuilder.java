@@ -1,7 +1,9 @@
 package com.albinos.ordering.domain.model.entity;
 
-import com.albinos.ordering.domain.model.valueobject.Quantity;
-import com.albinos.ordering.domain.model.valueobject.id.CustomerId;
+import com.albinos.ordering.domain.model.shoppingcart.ShoppingCart;
+
+import com.albinos.ordering.domain.model.commons.Quantity;
+import com.albinos.ordering.domain.model.customer.CustomerId;
 
 public class ShoppingCartTestDataBuilder {
 

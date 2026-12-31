@@ -1,16 +1,17 @@
 package com.albinos.ordering.infrastructure.persistence.assembler;
 
-import com.albinos.ordering.domain.model.entity.Order;
-import com.albinos.ordering.domain.model.entity.OrderItem;
-import com.albinos.ordering.domain.model.valueobject.Address;
-import com.albinos.ordering.domain.model.valueobject.Billing;
-import com.albinos.ordering.domain.model.valueobject.Recipient;
-import com.albinos.ordering.domain.model.valueobject.Shipping;
+import com.albinos.ordering.domain.model.order.Shipping;
+import com.albinos.ordering.domain.model.order.Recipient;
+
+import com.albinos.ordering.domain.model.order.Order;
+import com.albinos.ordering.domain.model.order.OrderItem;
+import com.albinos.ordering.domain.model.commons.Address;
+import com.albinos.ordering.domain.model.order.Billing;
+import com.albinos.ordering.domain.model.order.Orders;
 import com.albinos.ordering.infrastructure.persistence.embeddable.AddressEmbeddable;
 import com.albinos.ordering.infrastructure.persistence.embeddable.BillingEmbeddable;
 import com.albinos.ordering.infrastructure.persistence.embeddable.RecipientEmbeddable;
 import com.albinos.ordering.infrastructure.persistence.embeddable.ShippingEmbeddable;
-import com.albinos.ordering.infrastructure.persistence.entity.CustomerPersistenceEntity;
 import com.albinos.ordering.infrastructure.persistence.entity.OrderItemPersistenceEntity;
 import com.albinos.ordering.infrastructure.persistence.entity.OrderPersistenceEntity;
 import com.albinos.ordering.infrastructure.persistence.repository.CustomerPersistenceEntityRepository;
@@ -35,7 +36,7 @@ public class OrderPersistenceEntityAssembler {
     }
 
     public OrderPersistenceEntity merge(OrderPersistenceEntity orderPersistenceEntity, Order order){
-        orderPersistenceEntity.setId(order.id().valeu().toLong());
+        orderPersistenceEntity.setId(order.id().value().toLong());
         orderPersistenceEntity.setTotalAmount(order.totalAmount().value());
         orderPersistenceEntity.setTotalItems(order.totalItems().value());
         orderPersistenceEntity.setStatus(order.status().name());
@@ -76,7 +77,7 @@ public class OrderPersistenceEntityAssembler {
         return newOrUpdatedItems.stream()
                 .map(orderItem -> {
                     OrderItemPersistenceEntity itemPersistence = existingItemMap.getOrDefault(
-                            orderItem.id().valeu().toLong(), new OrderItemPersistenceEntity()
+                            orderItem.id().value().toLong(), new OrderItemPersistenceEntity()
                     );
                     return merge(itemPersistence, orderItem);
                 })
@@ -89,7 +90,7 @@ public class OrderPersistenceEntityAssembler {
 
     private OrderItemPersistenceEntity merge(OrderItemPersistenceEntity orderItemPersistenceEntity,
                                              OrderItem orderItem) {
-        orderItemPersistenceEntity.setId(orderItem.id().valeu() .toLong());
+        orderItemPersistenceEntity.setId(orderItem.id().value() .toLong());
         orderItemPersistenceEntity.setProductId(orderItem.productId().value());
         orderItemPersistenceEntity.setProductName(orderItem.productName().value());
         orderItemPersistenceEntity.setPrice(orderItem.price().value());

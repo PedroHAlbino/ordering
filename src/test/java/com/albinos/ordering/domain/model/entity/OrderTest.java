@@ -1,12 +1,12 @@
 package com.albinos.ordering.domain.model.entity;
 
 
-import com.albinos.ordering.domain.model.exception.OrderInvalidShippingDeliveryDateException;
-import com.albinos.ordering.domain.model.exception.OrderStatusCannotBeChangedException;
-import com.albinos.ordering.domain.model.exception.ProductOutOfStockException;
-import com.albinos.ordering.domain.model.valueobject.*;
-import com.albinos.ordering.domain.model.valueobject.id.CustomerId;
-import com.albinos.ordering.domain.model.valueobject.id.ProductId;
+import com.albinos.ordering.domain.model.commons.*;
+import com.albinos.ordering.domain.model.order.*;
+import com.albinos.ordering.domain.model.product.ProductOutOfStockException;
+import com.albinos.ordering.domain.model.product.*;
+import com.albinos.ordering.domain.model.customer.CustomerId;
+import com.albinos.ordering.domain.model.product.ProductId;
 
 import org.assertj.core.api.Assertions;
 import org.assertj.core.api.ThrowableAssert;

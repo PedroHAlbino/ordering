@@ -1,6 +1,6 @@
 package com.albinos.ordering.infrastructure.persistence.repository;
 
-import com.albinos.ordering.domain.model.utility.IdGenerator;
+import com.albinos.ordering.domain.model.IdGenerator;
 import com.albinos.ordering.infrastructure.persistence.config.SpringDataAutidingConfig;
 import com.albinos.ordering.infrastructure.persistence.entity.CustomerPersistenceEntity;
 import com.albinos.ordering.infrastructure.persistence.entity.CustomerPersistenceEntityTestDataBuilder;

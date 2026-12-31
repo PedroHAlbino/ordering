@@ -1,10 +1,12 @@
 package com.albinos.ordering.domain.model.entity;
 
-import com.albinos.ordering.domain.model.exception.ShoppingCartItemIncompatibleProductException;
-import com.albinos.ordering.domain.model.valueobject.Money;
-import com.albinos.ordering.domain.model.valueobject.Product;
-import com.albinos.ordering.domain.model.valueobject.ProductName;
-import com.albinos.ordering.domain.model.valueobject.Quantity;
+import com.albinos.ordering.domain.model.shoppingcart.ShoppingCartItem;
+
+import com.albinos.ordering.domain.model.shoppingcart.ShoppingCartItemIncompatibleProductException;
+import com.albinos.ordering.domain.model.commons.Money;
+import com.albinos.ordering.domain.model.product.Product;
+import com.albinos.ordering.domain.model.product.ProductName;
+import com.albinos.ordering.domain.model.commons.Quantity;
 
 import org.assertj.core.api.Assertions;
 import org.assertj.core.api.ThrowableAssert;

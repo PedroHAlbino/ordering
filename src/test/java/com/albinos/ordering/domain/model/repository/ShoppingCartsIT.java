@@ -1,12 +1,15 @@
 package com.albinos.ordering.domain.model.repository;
 
+import com.albinos.ordering.domain.model.shoppingcart.ShoppingCarts;
+
+import com.albinos.ordering.domain.model.customer.Customers;
 import com.albinos.ordering.domain.model.entity.CustomerTestDataBuilder;
 import com.albinos.ordering.domain.model.entity.ProductTestDataBuilder;
-import com.albinos.ordering.domain.model.entity.ShoppingCart;
-import com.albinos.ordering.domain.model.entity.ShoppingCartItem;
+import com.albinos.ordering.domain.model.shoppingcart.ShoppingCart;
+import com.albinos.ordering.domain.model.shoppingcart.ShoppingCartItem;
 import com.albinos.ordering.domain.model.entity.ShoppingCartTestDataBuilder;
-import com.albinos.ordering.domain.model.valueobject.Quantity;
-import com.albinos.ordering.domain.model.valueobject.id.CustomerId;
+import com.albinos.ordering.domain.model.commons.Quantity;
+import com.albinos.ordering.domain.model.customer.CustomerId;
 import com.albinos.ordering.infrastructure.persistence.assembler.CustomerPersistenceEntityAssembler;
 import com.albinos.ordering.infrastructure.persistence.assembler.ShoppingCartPersistenceEntityAssembler;
 import com.albinos.ordering.infrastructure.persistence.config.SpringDataAutidingConfig;

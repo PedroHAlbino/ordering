@@ -1,5 +1,7 @@
 package com.albinos.ordering.domain.model.valueobject;
 
+import com.albinos.ordering.domain.model.commons.Money;
+import com.albinos.ordering.domain.model.commons.Quantity;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Test;
 

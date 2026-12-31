@@ -1,5 +1,7 @@
 package com.albinos.ordering.domain.model.entity;
 
+import com.albinos.ordering.domain.model.order.Order;
+import com.albinos.ordering.domain.model.order.OrderStatus;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Test;
 

@@ -1,9 +1,9 @@
 package com.albinos.ordering.infrastructure.persistence.provider;
 
-import com.albinos.ordering.domain.model.entity.ShoppingCart;
-import com.albinos.ordering.domain.model.repository.ShoppingCarts;
-import com.albinos.ordering.domain.model.valueobject.id.CustomerId;
-import com.albinos.ordering.domain.model.valueobject.id.ShoppingCartId;
+import com.albinos.ordering.domain.model.shoppingcart.ShoppingCart;
+import com.albinos.ordering.domain.model.shoppingcart.ShoppingCarts;
+import com.albinos.ordering.domain.model.customer.CustomerId;
+import com.albinos.ordering.domain.model.shoppingcart.ShoppingCartId;
 import com.albinos.ordering.infrastructure.persistence.assembler.ShoppingCartPersistenceEntityAssembler;
 import com.albinos.ordering.infrastructure.persistence.disassembler.ShoppingCartPersistenceEntityDisassembler;
 import com.albinos.ordering.infrastructure.persistence.entity.ShoppingCartPersistenceEntity;

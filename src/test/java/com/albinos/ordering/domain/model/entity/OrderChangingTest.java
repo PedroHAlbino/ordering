@@ -1,10 +1,8 @@
 package com.albinos.ordering.domain.model.entity;
 
-import com.albinos.ordering.domain.model.exception.OrderCannotBeEditedException;
-import com.albinos.ordering.domain.model.valueobject.Billing;
-import com.albinos.ordering.domain.model.valueobject.Product;
-import com.albinos.ordering.domain.model.valueobject.Quantity;
-import com.albinos.ordering.domain.model.valueobject.Shipping;
+import com.albinos.ordering.domain.model.order.*;
+import com.albinos.ordering.domain.model.product.Product;
+import com.albinos.ordering.domain.model.commons.Quantity;
 
 import org.assertj.core.api.Assertions;
 import org.assertj.core.api.ThrowableAssert;

@@ -1,10 +1,10 @@
 package com.albinos.ordering.infrastructure.persistence.provider;
 
-import com.albinos.ordering.domain.model.entity.Order;
-import com.albinos.ordering.domain.model.entity.OrderStatus;
+import com.albinos.ordering.domain.model.order.Order;
+import com.albinos.ordering.domain.model.order.OrderStatus;
 import com.albinos.ordering.domain.model.entity.OrderTestDataBuilder;
 import com.albinos.ordering.domain.model.entity.CustomerTestDataBuilder;
-import com.albinos.ordering.domain.model.repository.Customers;
+import com.albinos.ordering.domain.model.customer.Customers;
 import com.albinos.ordering.infrastructure.persistence.assembler.CustomerPersistenceEntityAssembler;
 import com.albinos.ordering.infrastructure.persistence.assembler.OrderPersistenceEntityAssembler;
 import com.albinos.ordering.infrastructure.persistence.disassembler.CustomerPersistenceEntityDisassembler;
@@ -20,7 +20,6 @@ import org.springframework.context.annotation.Import;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
-import static org.junit.jupiter.api.Assertions.*;
 @DataJpaTest
 @Import({
         OrdersPersistenceProvider.class,
@@ -58,7 +57,7 @@ class OrdersPersistenceProviderTest {
     @Test
     public void shouldUpdateAndKeepPersistenceEntityState() {
         Order order = OrderTestDataBuilder.anOrder().status(OrderStatus.PLACED).build();
-        long orderId = order.id().valeu().toLong();
+        long orderId = order.id().value().toLong();
         persistenceProvider.add(order);
 
         var persistenceEntity = entityRepository.findById(orderId).orElseThrow();

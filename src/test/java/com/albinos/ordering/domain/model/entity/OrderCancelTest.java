@@ -1,7 +1,9 @@
 package com.albinos.ordering.domain.model.entity;
 
-import com.albinos.ordering.domain.model.exception.OrderStatusCannotBeChangedException;
+import com.albinos.ordering.domain.model.order.OrderStatusCannotBeChangedException;
 
+import com.albinos.ordering.domain.model.order.Order;
+import com.albinos.ordering.domain.model.order.OrderStatus;
 import org.assertj.core.api.Assertions;
 import org.assertj.core.api.ThrowableAssert;
 import org.junit.jupiter.api.Test;

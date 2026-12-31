@@ -1,17 +1,18 @@
 package com.albinos.ordering.infrastructure.persistence.disassembler;
 
-import com.albinos.ordering.domain.model.entity.Order;
-import com.albinos.ordering.domain.model.entity.OrderStatus;
-import com.albinos.ordering.domain.model.entity.PaymentMethod;
-import com.albinos.ordering.domain.model.valueobject.Money;
-import com.albinos.ordering.domain.model.valueobject.Quantity;
-import com.albinos.ordering.domain.model.valueobject.id.CustomerId;
-import com.albinos.ordering.domain.model.valueobject.id.OrderId;
+import com.albinos.ordering.domain.model.order.OrderId;
+
+import com.albinos.ordering.domain.model.order.Order;
+import com.albinos.ordering.domain.model.order.OrderStatus;
+import com.albinos.ordering.domain.model.order.OrderStatusCannotBeChangedException;
+import com.albinos.ordering.domain.model.order.PaymentMethod;
+import com.albinos.ordering.domain.model.commons.Money;
+import com.albinos.ordering.domain.model.commons.Quantity;
+import com.albinos.ordering.domain.model.customer.CustomerId;
 import com.albinos.ordering.infrastructure.persistence.entity.OrderPersistenceEntity;
 import com.albinos.ordering.infrastructure.persistence.entity.OrderPersistenceEntityTestDataBuilder;
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.*;
 
 class OrderPersistenceEntityDisassemblerTest {
 

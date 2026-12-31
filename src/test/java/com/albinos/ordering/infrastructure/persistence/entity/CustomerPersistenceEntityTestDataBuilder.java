@@ -1,6 +1,6 @@
 package com.albinos.ordering.infrastructure.persistence.entity;
 
-import com.albinos.ordering.domain.model.utility.IdGenerator;
+import com.albinos.ordering.domain.model.IdGenerator;
 import com.albinos.ordering.infrastructure.persistence.embeddable.AddressEmbeddable;
 
 import java.time.LocalDate;

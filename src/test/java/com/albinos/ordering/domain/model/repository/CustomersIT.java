@@ -1,11 +1,12 @@
 package com.albinos.ordering.domain.model.repository;
 
-import com.albinos.ordering.domain.model.entity.Customer;
+import com.albinos.ordering.domain.model.customer.Customer;
+import com.albinos.ordering.domain.model.customer.Customers;
 import com.albinos.ordering.domain.model.entity.CustomerTestDataBuilder;
-import com.albinos.ordering.domain.model.valueobject.Email;
-import com.albinos.ordering.domain.model.valueobject.FullName;
-import com.albinos.ordering.domain.model.valueobject.LoyaltyPoints;
-import com.albinos.ordering.domain.model.valueobject.id.CustomerId;
+import com.albinos.ordering.domain.model.commons.Email;
+import com.albinos.ordering.domain.model.commons.FullName;
+import com.albinos.ordering.domain.model.customer.LoyaltyPoints;
+import com.albinos.ordering.domain.model.customer.CustomerId;
 import com.albinos.ordering.infrastructure.persistence.assembler.CustomerPersistenceEntityAssembler;
 import com.albinos.ordering.infrastructure.persistence.config.SpringDataAutidingConfig;
 import com.albinos.ordering.infrastructure.persistence.disassembler.CustomerPersistenceEntityDisassembler;

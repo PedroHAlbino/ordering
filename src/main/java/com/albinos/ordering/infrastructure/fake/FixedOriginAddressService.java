@@ -1,8 +1,8 @@
 package com.albinos.ordering.infrastructure.fake;
 
-import com.albinos.ordering.domain.model.service.OriginAddressService;
-import com.albinos.ordering.domain.model.valueobject.Address;
-import com.albinos.ordering.domain.model.valueobject.ZipCode;
+import com.albinos.ordering.domain.model.order.shipping.OriginAddressService;
+import com.albinos.ordering.domain.model.commons.Address;
+import com.albinos.ordering.domain.model.commons.ZipCode;
 import org.springframework.stereotype.Component;
 
 @Component

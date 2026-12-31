@@ -1,8 +1,8 @@
 package com.albinos.ordering.infrastructure.persistence.provider;
 
-import com.albinos.ordering.domain.model.service.ShoppingCartProductAdjustmentService;
-import com.albinos.ordering.domain.model.valueobject.Money;
-import com.albinos.ordering.domain.model.valueobject.id.ProductId;
+import com.albinos.ordering.domain.model.shoppingcart.ShoppingCartProductAdjustmentService;
+import com.albinos.ordering.domain.model.commons.Money;
+import com.albinos.ordering.domain.model.product.ProductId;
 import com.albinos.ordering.infrastructure.persistence.repository.ShoppingCartPersistenceEntityRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;

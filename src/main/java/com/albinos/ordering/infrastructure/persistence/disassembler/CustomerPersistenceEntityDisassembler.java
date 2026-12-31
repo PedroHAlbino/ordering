@@ -1,15 +1,15 @@
 package com.albinos.ordering.infrastructure.persistence.disassembler;
 
-import com.albinos.ordering.domain.model.entity.Customer;
-import com.albinos.ordering.domain.model.valueobject.Address;
-import com.albinos.ordering.domain.model.valueobject.BirthDate;
-import com.albinos.ordering.domain.model.valueobject.Document;
-import com.albinos.ordering.domain.model.valueobject.Email;
-import com.albinos.ordering.domain.model.valueobject.FullName;
-import com.albinos.ordering.domain.model.valueobject.LoyaltyPoints;
-import com.albinos.ordering.domain.model.valueobject.Phone;
-import com.albinos.ordering.domain.model.valueobject.ZipCode;
-import com.albinos.ordering.domain.model.valueobject.id.CustomerId;
+import com.albinos.ordering.domain.model.customer.Customer;
+import com.albinos.ordering.domain.model.commons.Address;
+import com.albinos.ordering.domain.model.customer.BirthDate;
+import com.albinos.ordering.domain.model.commons.Document;
+import com.albinos.ordering.domain.model.commons.Email;
+import com.albinos.ordering.domain.model.commons.FullName;
+import com.albinos.ordering.domain.model.customer.LoyaltyPoints;
+import com.albinos.ordering.domain.model.commons.Phone;
+import com.albinos.ordering.domain.model.commons.ZipCode;
+import com.albinos.ordering.domain.model.customer.CustomerId;
 import com.albinos.ordering.infrastructure.persistence.embeddable.AddressEmbeddable;
 import com.albinos.ordering.infrastructure.persistence.entity.CustomerPersistenceEntity;
 import org.springframework.stereotype.Component;

@@ -1,9 +1,12 @@
 package com.albinos.ordering.domain.model.entity;
 
+import com.albinos.ordering.domain.model.order.OrderId;
 
-import com.albinos.ordering.domain.model.valueobject.Product;
-import com.albinos.ordering.domain.model.valueobject.Quantity;
-import com.albinos.ordering.domain.model.valueobject.id.OrderId;
+
+import com.albinos.ordering.domain.model.order.OrderItem;
+import com.albinos.ordering.domain.model.order.OrderStatusCannotBeChangedException;
+import com.albinos.ordering.domain.model.product.Product;
+import com.albinos.ordering.domain.model.commons.Quantity;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Test;
 

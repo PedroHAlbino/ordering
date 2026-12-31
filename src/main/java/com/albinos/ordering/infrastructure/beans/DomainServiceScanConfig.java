@@ -1,6 +1,6 @@
 package com.albinos.ordering.infrastructure.beans;
 
-import com.albinos.ordering.domain.model.utility.DomainService;
+import com.albinos.ordering.domain.model.DomainService;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.FilterType;

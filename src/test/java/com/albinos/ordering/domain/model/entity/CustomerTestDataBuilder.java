@@ -1,7 +1,10 @@
 package com.albinos.ordering.domain.model.entity;
 
-import com.albinos.ordering.domain.model.valueobject.*;
-import com.albinos.ordering.domain.model.valueobject.id.CustomerId;
+import com.albinos.ordering.domain.model.commons.*;
+import com.albinos.ordering.domain.model.customer.BirthDate;
+import com.albinos.ordering.domain.model.customer.Customer;
+import com.albinos.ordering.domain.model.customer.LoyaltyPoints;
+import com.albinos.ordering.domain.model.customer.CustomerId;
 
 import java.time.LocalDate;
 import java.time.OffsetDateTime;

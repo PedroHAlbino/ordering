@@ -1,14 +1,17 @@
 package com.albinos.ordering.domain.model.factory;
 
-import com.albinos.ordering.domain.model.entity.Order;
+import com.albinos.ordering.domain.model.order.Shipping;
+import com.albinos.ordering.domain.model.order.OrderFactory;
+
+import com.albinos.ordering.domain.model.order.Order;
 import com.albinos.ordering.domain.model.entity.OrderTestDataBuilder;
-import com.albinos.ordering.domain.model.entity.PaymentMethod;
+import com.albinos.ordering.domain.model.order.Orders;
+import com.albinos.ordering.domain.model.order.PaymentMethod;
 import com.albinos.ordering.domain.model.entity.ProductTestDataBuilder;
-import com.albinos.ordering.domain.model.valueobject.Billing;
-import com.albinos.ordering.domain.model.valueobject.Product;
-import com.albinos.ordering.domain.model.valueobject.Quantity;
-import com.albinos.ordering.domain.model.valueobject.Shipping;
-import com.albinos.ordering.domain.model.valueobject.id.CustomerId;
+import com.albinos.ordering.domain.model.order.Billing;
+import com.albinos.ordering.domain.model.product.Product;
+import com.albinos.ordering.domain.model.commons.Quantity;
+import com.albinos.ordering.domain.model.customer.CustomerId;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Test;
 

@@ -1,5 +1,10 @@
 package com.albinos.ordering.domain.model.valueobject;
 
+import com.albinos.ordering.domain.model.order.Shipping;
+import com.albinos.ordering.domain.model.order.Recipient;
+
+import com.albinos.ordering.domain.model.commons.*;
+import com.albinos.ordering.domain.model.order.Orders;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Test;
 

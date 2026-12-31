@@ -1,10 +1,12 @@
 package com.albinos.ordering.infrastructure.persistence.provider;
 
-import com.albinos.ordering.domain.model.entity.Order;
-import com.albinos.ordering.domain.model.repository.Orders;
-import com.albinos.ordering.domain.model.valueobject.Money;
-import com.albinos.ordering.domain.model.valueobject.id.CustomerId;
-import com.albinos.ordering.domain.model.valueobject.id.OrderId;
+import com.albinos.ordering.domain.model.order.OrderId;
+
+import com.albinos.ordering.domain.model.order.Order;
+import com.albinos.ordering.domain.model.order.OrderStatusCannotBeChangedException;
+import com.albinos.ordering.domain.model.order.Orders;
+import com.albinos.ordering.domain.model.commons.Money;
+import com.albinos.ordering.domain.model.customer.CustomerId;
 import com.albinos.ordering.infrastructure.persistence.assembler.OrderPersistenceEntityAssembler;
 import com.albinos.ordering.infrastructure.persistence.disassembler.OrderPersistenceEntityDisassembler;
 import com.albinos.ordering.infrastructure.persistence.entity.OrderPersistenceEntity;
@@ -17,9 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.ReflectionUtils;
 
 import java.lang.reflect.Field;
-import java.time.OffsetDateTime;
 import java.time.Year;
-import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -38,20 +38,20 @@ public class OrdersPersistenceProvider implements Orders{
     @Override
     public Optional<Order> ofId(OrderId orderId) {
         Optional<OrderPersistenceEntity> possibleEntity = persistenceRepository.findById
-                (orderId.valeu().toLong());
+                (orderId.value().toLong());
         return possibleEntity.map(disassembler::toDomainEntity);
     }
 
     @Override
     public boolean exists(OrderId orderId) {
 
-        return persistenceRepository.existsById(orderId.valeu().toLong());
+        return persistenceRepository.existsById(orderId.value().toLong());
     }
 
     @Override
     @Transactional(readOnly = false)
     public void add(Order aggregateRoot) {
-        long orderId = aggregateRoot.id().valeu().toLong();
+        long orderId = aggregateRoot.id().value().toLong();
         persistenceRepository.findById(orderId)
                 .ifPresentOrElse(
                         (persistenceEntity) -> {

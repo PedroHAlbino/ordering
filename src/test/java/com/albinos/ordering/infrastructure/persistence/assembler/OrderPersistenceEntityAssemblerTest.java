@@ -1,7 +1,7 @@
 package com.albinos.ordering.infrastructure.persistence.assembler;
 
-import com.albinos.ordering.domain.model.entity.Order;
-import com.albinos.ordering.domain.model.entity.OrderItem;
+import com.albinos.ordering.domain.model.order.Order;
+import com.albinos.ordering.domain.model.order.OrderItem;
 import com.albinos.ordering.domain.model.entity.OrderTestDataBuilder;
 import com.albinos.ordering.infrastructure.persistence.entity.CustomerPersistenceEntityTestDataBuilder;
 import com.albinos.ordering.infrastructure.persistence.entity.OrderItemPersistenceEntity;
@@ -22,7 +22,6 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
-import static org.junit.jupiter.api.Assertions.*;
 import static org.assertj.core.api.Assertions.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -50,7 +49,7 @@ class OrderPersistenceEntityAssemblerTest {
         Order order = OrderTestDataBuilder.anOrder().build();
         OrderPersistenceEntity orderPersistenceEntity = assembler.fromDomain(order);
         assertThat(orderPersistenceEntity).satisfies(
-                p-> assertThat(p.getId()).isEqualTo(order.id().valeu().toLong()),
+                p-> assertThat(p.getId()).isEqualTo(order.id().value().toLong()),
                 p-> assertThat(p.getCustomerId()).isEqualTo(order.customerId().value()),
                 p -> assertThat(p.getTotalAmount()).isEqualTo(order.totalAmount().value()),
                 p -> assertThat(p.getTotalItems()).isEqualTo(order.totalItems().value()),
