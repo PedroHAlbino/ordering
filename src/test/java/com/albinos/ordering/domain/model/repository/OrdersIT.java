@@ -1,22 +1,23 @@
 package com.albinos.ordering.domain.model.repository;
 
+import com.albinos.ordering.infrastructure.persistence.order.OrdersPersistenceProvider;
+
 import com.albinos.ordering.domain.model.order.OrderId;
 
 import com.albinos.ordering.domain.model.customer.Customers;
 import com.albinos.ordering.domain.model.order.Order;
 import com.albinos.ordering.domain.model.order.OrderStatus;
 import com.albinos.ordering.domain.model.entity.OrderTestDataBuilder;
-import com.albinos.ordering.domain.model.order.OrderStatusCannotBeChangedException;
 import com.albinos.ordering.domain.model.order.Orders;
 import com.albinos.ordering.domain.model.commons.Money;
 import com.albinos.ordering.domain.model.customer.CustomerId;
 import com.albinos.ordering.domain.model.entity.CustomerTestDataBuilder;
-import com.albinos.ordering.infrastructure.persistence.assembler.CustomerPersistenceEntityAssembler;
-import com.albinos.ordering.infrastructure.persistence.assembler.OrderPersistenceEntityAssembler;
-import com.albinos.ordering.infrastructure.persistence.disassembler.CustomerPersistenceEntityDisassembler;
-import com.albinos.ordering.infrastructure.persistence.disassembler.OrderPersistenceEntityDisassembler;
-import com.albinos.ordering.infrastructure.persistence.provider.CustomersPersistenceProvider;
-import com.albinos.ordering.infrastructure.persistence.provider.OrdersPersistenceProvider;
+import com.albinos.ordering.infrastructure.persistence.customer.CustomerPersistenceEntityAssembler;
+import com.albinos.ordering.infrastructure.persistence.order.OrderPersistenceEntity;
+import com.albinos.ordering.infrastructure.persistence.order.OrderPersistenceEntityAssembler;
+import com.albinos.ordering.infrastructure.persistence.customer.CustomerPersistenceEntityDisassembler;
+import com.albinos.ordering.infrastructure.persistence.order.OrderPersistenceEntityDisassembler;
+import com.albinos.ordering.infrastructure.persistence.customer.CustomersPersistenceProvider;
 import org.junit.jupiter.api.BeforeEach;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Test;

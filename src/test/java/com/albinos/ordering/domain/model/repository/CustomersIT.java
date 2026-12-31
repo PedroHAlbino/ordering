@@ -7,10 +7,10 @@ import com.albinos.ordering.domain.model.commons.Email;
 import com.albinos.ordering.domain.model.commons.FullName;
 import com.albinos.ordering.domain.model.customer.LoyaltyPoints;
 import com.albinos.ordering.domain.model.customer.CustomerId;
-import com.albinos.ordering.infrastructure.persistence.assembler.CustomerPersistenceEntityAssembler;
-import com.albinos.ordering.infrastructure.persistence.config.SpringDataAutidingConfig;
-import com.albinos.ordering.infrastructure.persistence.disassembler.CustomerPersistenceEntityDisassembler;
-import com.albinos.ordering.infrastructure.persistence.provider.CustomersPersistenceProvider;
+import com.albinos.ordering.infrastructure.persistence.customer.CustomerPersistenceEntityAssembler;
+import com.albinos.ordering.infrastructure.persistence.SpringDataAuditingConfig;
+import com.albinos.ordering.infrastructure.persistence.customer.CustomerPersistenceEntityDisassembler;
+import com.albinos.ordering.infrastructure.persistence.customer.CustomersPersistenceProvider;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,7 +28,7 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
         CustomersPersistenceProvider.class,
         CustomerPersistenceEntityAssembler.class,
         CustomerPersistenceEntityDisassembler.class,
-        SpringDataAutidingConfig.class
+        SpringDataAuditingConfig.class
 })
 class CustomersIT {
 

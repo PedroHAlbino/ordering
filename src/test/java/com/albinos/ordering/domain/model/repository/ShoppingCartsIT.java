@@ -10,13 +10,13 @@ import com.albinos.ordering.domain.model.shoppingcart.ShoppingCartItem;
 import com.albinos.ordering.domain.model.entity.ShoppingCartTestDataBuilder;
 import com.albinos.ordering.domain.model.commons.Quantity;
 import com.albinos.ordering.domain.model.customer.CustomerId;
-import com.albinos.ordering.infrastructure.persistence.assembler.CustomerPersistenceEntityAssembler;
-import com.albinos.ordering.infrastructure.persistence.assembler.ShoppingCartPersistenceEntityAssembler;
-import com.albinos.ordering.infrastructure.persistence.config.SpringDataAutidingConfig;
-import com.albinos.ordering.infrastructure.persistence.disassembler.CustomerPersistenceEntityDisassembler;
-import com.albinos.ordering.infrastructure.persistence.disassembler.ShoppingCartPersistenceEntityDisassembler;
-import com.albinos.ordering.infrastructure.persistence.provider.CustomersPersistenceProvider;
-import com.albinos.ordering.infrastructure.persistence.provider.ShoppingCartsPersistenceProvider;
+import com.albinos.ordering.infrastructure.persistence.customer.CustomerPersistenceEntityAssembler;
+import com.albinos.ordering.infrastructure.persistence.shoppingcart.ShoppingCartPersistenceEntityAssembler;
+import com.albinos.ordering.infrastructure.persistence.SpringDataAuditingConfig;
+import com.albinos.ordering.infrastructure.persistence.customer.CustomerPersistenceEntityDisassembler;
+import com.albinos.ordering.infrastructure.persistence.shoppingcart.ShoppingCartPersistenceEntityDisassembler;
+import com.albinos.ordering.infrastructure.persistence.customer.CustomersPersistenceProvider;
+import com.albinos.ordering.infrastructure.persistence.shoppingcart.ShoppingCartsPersistenceProvider;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,7 +33,7 @@ import static org.assertj.core.api.Assertions.assertThat;
         CustomersPersistenceProvider.class,
         CustomerPersistenceEntityAssembler.class,
         CustomerPersistenceEntityDisassembler.class,
-        SpringDataAutidingConfig.class
+        SpringDataAuditingConfig.class
 })
 class ShoppingCartsIT {
 

@@ -1,0 +1,97 @@
+package com.albinos.ordering.infrastructure.persistence.order;
+
+import com.albinos.ordering.infrastructure.persistence.customer.CustomersPersistenceProvider;
+
+import com.albinos.ordering.domain.model.order.Order;
+import com.albinos.ordering.domain.model.order.OrderStatus;
+import com.albinos.ordering.domain.model.entity.OrderTestDataBuilder;
+import com.albinos.ordering.domain.model.entity.CustomerTestDataBuilder;
+import com.albinos.ordering.domain.model.customer.Customers;
+import com.albinos.ordering.infrastructure.persistence.customer.CustomerPersistenceEntityAssembler;
+import com.albinos.ordering.infrastructure.persistence.customer.CustomerPersistenceEntityDisassembler;
+import com.albinos.ordering.infrastructure.persistence.SpringDataAuditingConfig;
+import org.assertj.core.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
+import org.springframework.context.annotation.Import;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
+
+@DataJpaTest
+@Import({
+        OrdersPersistenceProvider.class,
+        OrderPersistenceEntityAssembler.class,
+        OrderPersistenceEntityDisassembler.class,
+        SpringDataAuditingConfig.class,
+        CustomersPersistenceProvider.class,
+        CustomerPersistenceEntityAssembler.class,
+        CustomerPersistenceEntityDisassembler.class
+})
+class OrdersPersistenceProviderTest {
+
+    private OrdersPersistenceProvider persistenceProvider;
+    private OrderPersistenceEntityRepository entityRepository;
+    private Customers customers;
+
+    @Autowired
+    public OrdersPersistenceProviderTest(OrdersPersistenceProvider persistenceProvider,
+                                         OrderPersistenceEntityRepository entityRepository,
+                                         Customers customers) {
+        this.persistenceProvider = persistenceProvider;
+        this.entityRepository = entityRepository;
+        this.customers = customers;
+    }
+
+    @BeforeEach
+    public void setup() {
+        if (!customers.exists(CustomerTestDataBuilder.DEFAULT_CUSTOMER_ID)) {
+            customers.add(CustomerTestDataBuilder.existingCustomer()
+                    .id(CustomerTestDataBuilder.DEFAULT_CUSTOMER_ID)
+                    .build());
+        }
+    }
+
+    @Test
+    public void shouldUpdateAndKeepPersistenceEntityState() {
+        Order order = OrderTestDataBuilder.anOrder().status(OrderStatus.PLACED).build();
+        long orderId = order.id().value().toLong();
+        persistenceProvider.add(order);
+
+        var persistenceEntity = entityRepository.findById(orderId).orElseThrow();
+
+        Assertions.assertThat(persistenceEntity.getStatus()).isEqualTo(OrderStatus.PLACED.name());
+
+        Assertions.assertThat(persistenceEntity.getCreatedByUserId()).isNotNull();
+        Assertions.assertThat(persistenceEntity.getLastModifiedAt()).isNotNull();
+        Assertions.assertThat(persistenceEntity.getLastModifiedByUserId()).isNotNull();
+
+        order = persistenceProvider.ofId(order.id()).orElseThrow();
+        order.markAsPaid();
+        persistenceProvider.add(order);
+
+        persistenceEntity = entityRepository.findById(orderId).orElseThrow();
+
+        Assertions.assertThat(persistenceEntity.getStatus()).isEqualTo(OrderStatus.PAID.name());
+
+        Assertions.assertThat(persistenceEntity.getCreatedByUserId()).isNotNull();
+        Assertions.assertThat(persistenceEntity.getLastModifiedAt()).isNotNull();
+        Assertions.assertThat(persistenceEntity.getLastModifiedByUserId()).isNotNull();
+
+    }
+
+    @Test
+    @Transactional(propagation = Propagation.NOT_SUPPORTED)
+    public void shouldAddFindAndNotFaildWhenNoTransaction(){
+        Order order = OrderTestDataBuilder.anOrder().build();
+
+        persistenceProvider.add(order);
+
+        Order savedOrder = persistenceProvider.ofId(order.id()).orElseThrow();
+
+        Assertions.assertThat(savedOrder).isNotNull();
+
+    }
+
+}
